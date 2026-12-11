@@ -1,0 +1,136 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C\\in\\mathbb{N}$ with $C\\ge 3$ and let $K_C=\\{3,\\ldots,C\\}$.",
+      "id": "maximum-order",
+      "lean_fragment": "∀ C : ℕ, 3 ≤ C →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reversible channels are indexed once per unordered input pair by\n$$\nJ_C=\\{(i,j)\\in K_C^2 : i\\le j,\\ i+j-2\\le C\\}.\n$$",
+      "id": "reversible-channels",
+      "lean_fragment": "let channels : Finset (ℕ × ℕ) :=\n        ((Finset.Icc 3 C).product (Finset.Icc 3 C)).filter\n          (fun a => a.1 ≤ a.2 ∧ a.1 + a.2 - 2 ≤ C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every channel has a fixed strictly positive merging rate $p_{i,j}$ and splitting rate $q_{i,j}$. When a pair is written in reverse order, use the rates for the same unordered pair.",
+      "id": "positive-rates",
+      "lean_fragment": "(∀ a ∈ channels, 0 < p a.1 a.2 ∧ 0 < q a.1 a.2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A physical state $Q$ has real fractions $Q_k>0$ for all $k\\in K_C$ and satisfies $\\sum_{k\\in K_C} Q_k=1$.",
+      "id": "physical-state",
+      "lean_fragment": "let physical : (ℕ → ℝ) → Prop := fun Q =>\n        (∀ k : ℕ, 3 ≤ k → k ≤ C → 0 < Q k) ∧\n          Finset.sum (Finset.Icc 3 C) Q = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\eta_{i,j}(Q)=p_{i,j}Q_iQ_j-q_{i,j}Q_{i+j-2}.\n$$",
+      "id": "channel-flux",
+      "lean_fragment": "let flux : (ℕ → ℝ) → ℕ → ℕ → ℝ := fun Q i j =>\n        p (min i j) (max i j) * Q i * Q j -\n          q (min i j) (max i j) * Q (i + j - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_k(Q)=\\frac12\\sum_{i=3}^{k-1}\\eta_{i,k-i+2}(Q)(1+\\delta_{i,k-i+2})",
+      "id": "evolution-gain",
+      "lean_fragment": "let delta : ℕ → ℕ → ℝ := fun i j => if i = j then 1 else 0\n      let flux : (ℕ → ℝ) → ℕ → ℕ → ℝ := fun Q i j =>\n        p (min i j) (max i j) * Q i * Q j -\n          q (min i j) (max i j) * Q (i + j - 2)\n      let physical : (ℕ → ℝ) → Prop := fun Q =>\n        (∀ k : ℕ, 3 ≤ k → k ≤ C → 0 < Q k) ∧\n          Finset.sum (Finset.Icc 3 C) Q = 1\n      let rhs : (ℕ → ℝ) → ℕ → ℝ := fun Q k =>\n        (1 / 2 : ℝ) * Finset.sum (Finset.Icc 3 (k - 1))\n          (fun i => flux Q i (k - i + 2) * (1 + delta i (k - i + 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "-\\sum_{i=k+1}^{C}\\eta_{k,i-k+2}(Q)(1+\\delta_{i,2k-2})\n+Q_k\\sum_{(i,j)\\in J_C}\\eta_{i,j}(Q).",
+      "id": "evolution-loss",
+      "lean_fragment": "- Finset.sum (Finset.Icc (k + 1) C)\n          (fun i => flux Q k (i - k + 2) * (1 + delta i (2 * k - 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "+Q_k\\sum_{(i,j)\\in J_C}\\eta_{i,j}(Q).",
+      "id": "evolution-normalization",
+      "lean_fragment": " + Q k * Finset.sum channels (fun a => flux Q a.1 a.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose a physical state $D$ satisfies detailed balance, meaning $\\eta_{i,j}(D)=0$ for every $(i,j)\\in J_C$.",
+      "id": "detailed-balance",
+      "lean_fragment": "∀ D : ℕ → ℝ, physical D →\n          (∀ a ∈ channels, flux D a.1 a.2 = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every physical state $Q$ with $F_k(Q)=0$ for every $k\\in K_C$",
+      "id": "stationarity",
+      "lean_fragment": "∀ Q : ℕ → ℝ, physical Q →\n            (∀ k : ℕ, 3 ≤ k → k ≤ C → rhs Q k = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfies $Q_k=D_k$ for every $k\\in K_C$.",
+      "id": "pointwise-uniqueness",
+      "lean_fragment": "∀ k : ℕ, 3 ≤ k → k ≤ C → Q k = D k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9d2af690edd80af452954e66467eeed98e8c78dd",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a precise test of conditional uniqueness for finite cell order dynamics with fixed positive rates in both directions on every channel. It keeps the change in total cell count in the evolution equation and tests equality on all physical orders.",
+      "credit": "Alex D. C. Myhill and Raphael Blumenfeld posed this conjecture in the final paragraph of Section One, subsection C, of their 2023 paper. They proved uniqueness within the detailed balance class and established conditional uniqueness among physical steady states through maximum order seven, with the case of seven reported in the supplement.",
+      "motivation": "Experiments on sheared granular packings found steady states with detailed balance. Myhill and Blumenfeld asked whether the existence of such a state forces every physical steady state of the same system to coincide with it.",
+      "statement": "Let $C$ be any finite maximum cell order and fix any rates as specified below. Suppose a physical state $D$ satisfies detailed balance, meaning $\\eta_{i,j}(D)=0$ for every $(i,j)\\in J_C$. Prove or disprove the conjecture that every physical state $Q$ with $F_k(Q)=0$ for every $k\\in K_C$ satisfies $Q_k=D_k$ for every $k\\in K_C$.",
+      "title": "Uniqueness of physical steady states when detailed balance is possible"
+    },
+    "zh": {
+      "contribution": "本题把该条件唯一性猜想写成有限胞元阶数动力学的精确命题。各个可逆过程的合并与分裂速率固定且严格为正，演化方程保留胞元总数变化引起的归一化项，并在每个有效阶数上比较两个分布。",
+      "credit": "亚历克斯·迈希尔和拉斐尔·布卢门菲尔德在二〇二三年论文第一节第三小节的末段提出该猜想。作者证明了详细平衡类中的唯一性，并把全部物理稳态的条件唯一性证明到最高阶数为七的情形，其中七阶情形的论证见作者所述补充材料。",
+      "motivation": "剪切颗粒系统的实验观察到了满足详细平衡的稳态。迈希尔和布卢门菲尔德据此提出，同一系统中一旦存在这样的稳态，其他物理稳态是否都与它相同。",
+      "statement": "对任意有限的最高胞元阶数 $C$，固定任意一组符合下列条件的速率。设物理分布 $D$ 满足详细平衡，即对每个 $(i,j)\\in J_C$ 都有 $\\eta_{i,j}(D)=0$。证明或否证以下猜想：若物理分布 $Q$ 对每个 $k\\in K_C$ 都满足 $F_k(Q)=0$，则对每个 $k\\in K_C$ 都有 $Q_k=D_k$。",
+      "title": "存在详细平衡稳态时物理稳态的唯一性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-233145-35DD-GranularSteadyStateUniquenessUnderDetailedBalance",
+  "review_scope": {
+    "boundary_cases": "At cutoff three the channel set is empty and normalization fixes the sole fraction. Empty gain and loss intervals contribute zero. Equal input orders receive the paper's counting factors.",
+    "correspondence": {
+      "conclusion": "Any physical solution of the full steady state equations agrees with the detailed balance witness at every effective order.",
+      "correspondence": "The Lean implication quantifies a physical witness with channelwise zero flux, then an arbitrary physical state with zero evolution right hand side. Pointwise agreement gives the requested uniqueness.",
+      "definitions": "Equation One and subsection A specify the processes, counting, flux and normalization. Equation Two confirms the loss in terms of the common flux with the product order as the splitting factor.",
+      "hypotheses": "The maximum order is a natural number at least three. Each admissible channel has fixed positive rates in both directions. The same rates and physicality predicate apply to both states.",
+      "reviewer": "site-review-wOS2FQTmXP5qZLikYEBlMf47mXouusdw26KHlwhjNlA",
+      "scope": "The registered target uses strictly positive rates on all modeled reversible channels. The authors describe rates as nonnegative in subsection B, while their displayed rate ratios use positive splitting coefficients on the channels under consideration.",
+      "source_statement": "The final paragraph of Section One, subsection C, on page four conjectures that when a detailed balance steady state exists it is the only possible steady state for every finite cutoff."
+    },
+    "dependencies": "The formal target uses Mathlib for natural intervals, finite sums and real arithmetic. The paper supplies the model, physical interpretation and author statement. The related upstream refutation concerns the unconditional conjecture.",
+    "domains": "Cell orders are natural numbers from three through the finite cutoff. Rates and fractions take real values. Only admissible channels and effective orders are used.",
+    "nonvacuity": "At cutoff four both rates may be one. The order four fraction can be the square of the order three fraction, and their sum can be one with both fractions positive.",
+    "preparer": "site-publication-9d2af690edd80af452954e66467eeed98e8c78dd",
+    "reviewer": "site-review-wOS2FQTmXP5qZLikYEBlMf47mXouusdw26KHlwhjNlA",
+    "source_sha256": "dbedcff62afd4a27b103bc19260fe7fd9229b08ded9397676afcda9f0f82fabc",
+    "target_digest": "feeec8accf24b5cb534c103efe6e7d16bb14dac52715f98160d08cd6d5840ada"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alex D. C. Myhill",
+      "Raphael Blumenfeld"
+    ],
+    "locator": "Page four, final paragraph of Section One, subsection C, immediately before the subsection D heading. The model is defined in Equation One and in Section One, subsection A, including Equation Two. Section Three states what the paper proves for the smaller cutoffs.",
+    "path": "README.md",
+    "prior_credit": "Alex D. C. Myhill and Raphael Blumenfeld posed this conditional conjecture. They proved uniqueness within the class of detailed-balance states and reported uniqueness among all physical steady states up to maximum cell order seven when a detailed-balance state exists.",
+    "revision": "9d2af690edd80af452954e66467eeed98e8c78dd",
+    "sha256": "dbedcff62afd4a27b103bc19260fe7fd9229b08ded9397676afcda9f0f82fabc"
+  },
+  "source_digest": "dbedcff62afd4a27b103bc19260fe7fd9229b08ded9397676afcda9f0f82fabc",
+  "sources": {
+    "README.md": {
+      "sha256": "dbedcff62afd4a27b103bc19260fe7fd9229b08ded9397676afcda9f0f82fabc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ C : ℕ, 3 ≤ C →\n    ∀ p q : ℕ → ℕ → ℝ,\n      let channels : Finset (ℕ × ℕ) :=\n        ((Finset.Icc 3 C).product (Finset.Icc 3 C)).filter\n          (fun a => a.1 ≤ a.2 ∧ a.1 + a.2 - 2 ≤ C)\n      let delta : ℕ → ℕ → ℝ := fun i j => if i = j then 1 else 0\n      let flux : (ℕ → ℝ) → ℕ → ℕ → ℝ := fun Q i j =>\n        p (min i j) (max i j) * Q i * Q j -\n          q (min i j) (max i j) * Q (i + j - 2)\n      let physical : (ℕ → ℝ) → Prop := fun Q =>\n        (∀ k : ℕ, 3 ≤ k → k ≤ C → 0 < Q k) ∧\n          Finset.sum (Finset.Icc 3 C) Q = 1\n      let rhs : (ℕ → ℝ) → ℕ → ℝ := fun Q k =>\n        (1 / 2 : ℝ) * Finset.sum (Finset.Icc 3 (k - 1))\n          (fun i => flux Q i (k - i + 2) * (1 + delta i (k - i + 2)))\n        - Finset.sum (Finset.Icc (k + 1) C)\n          (fun i => flux Q k (i - k + 2) * (1 + delta i (2 * k - 2)))\n        + Q k * Finset.sum channels (fun a => flux Q a.1 a.2)\n      (∀ a ∈ channels, 0 < p a.1 a.2 ∧ 0 < q a.1 a.2) →\n        ∀ D : ℕ → ℝ, physical D →\n          (∀ a ∈ channels, flux D a.1 a.2 = 0) →\n          ∀ Q : ℕ → ℝ, physical Q →\n            (∀ k : ℕ, 3 ≤ k → k ≤ C → rhs Q k = 0) →\n            ∀ k : ℕ, 3 ≤ k → k ≤ C → Q k = D k\n",
+    "state": "preparing",
+    "target_digest": "feeec8accf24b5cb534c103efe6e7d16bb14dac52715f98160d08cd6d5840ada"
+  },
+  "target_id": "proposition"
+}
