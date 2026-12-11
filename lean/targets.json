@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-233145-35DD-GranularSteadyStateUniquenessUnderDetailedBalance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C$ be any finite maximum cell order and fix any rates as specified below. Suppose a physical state $D$ satisfies detailed balance, meaning $\\eta_{i,j}(D)=0$ for every $(i,j)\\in J_C$. Prove or disprove the conjecture that every physical state $Q$ with $F_k(Q)=0$ for every $k\\in K_C$ satisfies $Q_k=D_k$ for every $k\\in K_C$.",
+          "title": "Uniqueness of physical steady states when detailed balance is possible",
+          "value": "The conjecture identifies a sufficient condition for uniqueness among all positive normalized steady states of the finite granular cell-order dynamics."
+        },
+        "zh": {
+          "statement": "对任意有限的最高胞元阶数 $C$，固定任意一组符合下列条件的速率。设物理分布 $D$ 满足详细平衡，即对每个 $(i,j)\\in J_C$ 都有 $\\eta_{i,j}(D)=0$。证明或否证以下猜想：若物理分布 $Q$ 对每个 $k\\in K_C$ 都满足 $F_k(Q)=0$，则对每个 $k\\in K_C$ 都有 $Q_k=D_k$。",
+          "title": "存在详细平衡稳态时物理稳态的唯一性",
+          "value": "这一猜想刻画了有限颗粒胞元阶数动力学中，所有正且归一化的稳态具有唯一性的一项充分条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alex D. C. Myhill",
+          "Raphael Blumenfeld"
+        ],
+        "locator": "Page four, final paragraph of Section One, subsection C, immediately before the subsection D heading. The model is defined in Equation One and in Section One, subsection A, including Equation Two. Section Three states what the paper proves for the smaller cutoffs.",
+        "path": "README.md",
+        "prior_credit": "Alex D. C. Myhill and Raphael Blumenfeld posed this conditional conjecture. They proved uniqueness within the class of detailed-balance states and reported uniqueness among all physical steady states up to maximum cell order seven when a detailed-balance state exists.",
+        "revision": "9d2af690edd80af452954e66467eeed98e8c78dd",
+        "sha256": "dbedcff62afd4a27b103bc19260fe7fd9229b08ded9397676afcda9f0f82fabc"
+      },
+      "state": "preparing",
+      "target_digest": "feeec8accf24b5cb534c103efe6e7d16bb14dac52715f98160d08cd6d5840ada"
+    }
+  }
 }
