@@ -24,6 +24,30 @@
           "value": "这一猜想刻画了有限颗粒胞元阶数动力学中，所有正且归一化的稳态具有唯一性的一项充分条件。"
         }
       },
+      "review": {
+        "boundary_cases": "At cutoff three the channel set is empty and normalization fixes the sole fraction. Empty gain and loss intervals contribute zero. Equal input orders receive the paper's counting factors.",
+        "correspondence": {
+          "conclusion": "Any physical solution of the full steady state equations agrees with the detailed balance witness at every effective order.",
+          "correspondence": "The Lean implication quantifies a physical witness with channelwise zero flux, then an arbitrary physical state with zero evolution right hand side. Pointwise agreement gives the requested uniqueness.",
+          "definitions": "Equation One and subsection A specify the processes, counting, flux and normalization. Equation Two confirms the loss in terms of the common flux with the product order as the splitting factor.",
+          "hypotheses": "The maximum order is a natural number at least three. Each admissible channel has fixed positive rates in both directions. The same rates and physicality predicate apply to both states.",
+          "reviewer": "site-review-wOS2FQTmXP5qZLikYEBlMf47mXouusdw26KHlwhjNlA",
+          "scope": "The registered target uses strictly positive rates on all modeled reversible channels. The authors describe rates as nonnegative in subsection B, while their displayed rate ratios use positive splitting coefficients on the channels under consideration.",
+          "source_statement": "The final paragraph of Section One, subsection C, on page four conjectures that when a detailed balance steady state exists it is the only possible steady state for every finite cutoff."
+        },
+        "dependencies": "The formal target uses Mathlib for natural intervals, finite sums and real arithmetic. The paper supplies the model, physical interpretation and author statement. The related upstream refutation concerns the unconditional conjecture.",
+        "domains": "Cell orders are natural numbers from three through the finite cutoff. Rates and fractions take real values. Only admissible channels and effective orders are used.",
+        "evidence": {
+          "audit_sha256": "c5b81d8a533eab5f65b3c13548ad1f097d636a38ed182945ccb8ea1a988c53af",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7dc225d2a1a4c1f34db5c4cd901093700d52308d246625577b00ea84974ba6eb"
+        },
+        "nonvacuity": "At cutoff four both rates may be one. The order four fraction can be the square of the order three fraction, and their sum can be one with both fractions positive.",
+        "preparer": "site-publication-9d2af690edd80af452954e66467eeed98e8c78dd",
+        "reviewer": "site-review-wOS2FQTmXP5qZLikYEBlMf47mXouusdw26KHlwhjNlA",
+        "source_sha256": "dbedcff62afd4a27b103bc19260fe7fd9229b08ded9397676afcda9f0f82fabc",
+        "target_digest": "feeec8accf24b5cb534c103efe6e7d16bb14dac52715f98160d08cd6d5840ada"
+      },
       "source": {
         "authors": [
           "Alex D. C. Myhill",
@@ -35,7 +59,7 @@
         "revision": "9d2af690edd80af452954e66467eeed98e8c78dd",
         "sha256": "dbedcff62afd4a27b103bc19260fe7fd9229b08ded9397676afcda9f0f82fabc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "feeec8accf24b5cb534c103efe6e7d16bb14dac52715f98160d08cd6d5840ada"
     }
   }
